@@ -24,9 +24,10 @@ export const BOARD_CHIP_FAMILY = {
     's3-headless': 'ESP32-S3',
     'c3-headless': 'ESP32-C3',
     'esp8266-lite': 'ESP8266',
-    'p4-7': 'ESP32-P4'
+    'p4-7': 'ESP32-P4',
+    'c6-147': 'ESP32-C6'
 };
-export const KNOWN_BOARDS = ['s3-35', 'esp32-devkit', 's3-headless', 'c3-headless', 'esp8266-lite', 'p4-7'];
+export const KNOWN_BOARDS = ['s3-35', 'esp32-devkit', 's3-headless', 'c3-headless', 'esp8266-lite', 'p4-7', 'c6-147'];
 
 /** Placa pedida (header/query) ou a padrao; null se nao for uma placa conhecida */
 export const resolveBoard = (value) => {

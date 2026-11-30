@@ -9,7 +9,7 @@ type Port = any; // SerialPort (Web Serial): os tipos ficam fora do tsconfig do 
 
 export const webSerialSupported = () => typeof navigator !== 'undefined' && 'serial' in navigator;
 
-export type BoardId = 'esp32-devkit' | 's3-headless' | 'c3-headless' | 's3-35' | 'esp8266-lite';
+export type BoardId = 'esp32-devkit' | 's3-headless' | 'c3-headless' | 's3-35' | 'esp8266-lite' | 'c6-147';
 
 export interface ChipInfo {
     chip: string;           // "ESP32", "ESP32-S3", "ESP32-C3", "ESP8266"...
@@ -25,6 +25,7 @@ export const boardsForChip = (chip: string): BoardId[] => {
     if (c === 'ESP32') return ['esp32-devkit'];
     if (c === 'ESP32-S3') return ['s3-headless', 's3-35'];
     if (c === 'ESP32-C3') return ['c3-headless'];
+    if (c === 'ESP32-C6') return ['c6-147']; // Waveshare com tela 1,47"
     if (c === 'ESP8266') return ['esp8266-lite']; // versao Lite (precisa de 4 MB de flash)
     return [];
 };

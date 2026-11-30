@@ -15,9 +15,10 @@ const BOARD_NAME: Record<string, string> = {
     'c3-headless': 'ESP32-C3 SuperMini',
     'esp8266-lite': 'ESP8266 (Lite)',
     'p4-7': 'Breww com tela 7" (ESP32-P4)',
+    'c6-147': 'ESP32-C6 com tela 1,47"',
 };
 const MODULE_NAME: Record<string, string> = {
-    tela35: 'Tela touch 3,5"', oled: 'Tela OLED', lcd2004: 'LCD 20x4',
+    tela35: 'Tela touch 3,5"', oled: 'Tela OLED', lcd2004: 'LCD 20x4', tft147: 'Tela 1,47"',
     dht22: 'Umidade DHT22', sht3x: 'Umidade SHT3x', aht20: 'Umidade AHT20', bme280: 'Umidade BME280',
 };
 const moduleLabel = (m: string) => MODULE_NAME[m] ?? (m.startsWith('ds18b20 x') ? `${m.slice(9)} sensor(es) de temperatura` : m);

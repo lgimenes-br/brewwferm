@@ -53,6 +53,18 @@ export const BOARDS: Board[] = [
         sensorPins: [0, 1, 3, 4, 20, 21],
     },
     {
+        id: 'c6-147', name: 'ESP32-C6 com tela 1,47"', hint: 'Waveshare ESP32-C6-LCD-1.47. Pequena, com telinha colorida e LED de status.', badge: 'Com tela',
+        wires: [
+            { pin: 'Qualquer livre', to: 'Sensor DS18B20 · dados', note: 'resistor de 4,7 kΩ para o 3,3 V', free: true },
+            { pin: 'GPIO 18', to: 'Relé de aquecer · IN' },
+            { pin: 'GPIO 19', to: 'Relé de resfriar · IN' },
+            { pin: 'Qualquer livre', to: 'DHT22 · dados', note: 'opcional', free: true },
+            { pin: 'GPIO 20 / 23', to: 'Sensor I²C · SDA / SCL', note: 'opcional' },
+        ],
+        relayDefault: 'Módulo de relé comum (liga em nível baixo)',
+        sensorPins: [0, 1, 2, 3],
+    },
+    {
         id: 'esp8266-lite', name: 'ESP8266', hint: 'NodeMCU, Wemos D1 mini ou NodeMCU com telinha OLED, com 4 MB. Versão Lite do firmware.',
         wires: [
             { pin: 'D5, D6 ou D7', to: 'Sensor DS18B20 · dados', note: 'resistor de 4,7 kΩ para o 3,3 V', free: true },

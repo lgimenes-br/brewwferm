@@ -63,7 +63,7 @@ const Bars: React.FC<{ rssi: number }> = ({ rssi }) => {
 // Mesmos nomes do guia (components/Installer.tsx)
 const BOARD_NAME = Object.fromEntries(BOARDS.map(b => [b.id, b.name])) as Record<BoardId, string>;
 // Chip lido do firmware (Improv) -> placa sem tela
-const boardFromChip = (chip?: string): BoardId => { const c = (chip || '').toUpperCase(); return c.includes('8266') ? 'esp8266-lite' : c.includes('C3') ? 'c3-headless' : c.includes('S3') ? 's3-headless' : 'esp32-devkit'; };
+const boardFromChip = (chip?: string): BoardId => { const c = (chip || '').toUpperCase(); return c.includes('8266') ? 'esp8266-lite' : c.includes('C3') ? 'c3-headless' : c.includes('C6') ? 'c6-147' : c.includes('S3') ? 's3-headless' : 'esp32-devkit'; };
 
 // Sessao do assistente: so nesta aba (sessionStorage). Nao usa a sessao do site, para a home continuar
 // sendo a home depois de instalar. Quem ja esta logado no site (admin) entra direto.
@@ -653,7 +653,7 @@ export const InstallWizard: React.FC = () => {
                                     </>
                                 ) : boardsForChip(chip.chip).length === 0 ? (
                                     <>
-                                        <Heading title={<>Essa placa é um {chip.chip}</>} text="O Breww funciona com ESP32, ESP32-S3, ESP32-C3 e ESP8266 (versão Lite). Essa placa não tem o que o firmware precisa." />
+                                        <Heading title={<>Essa placa é um {chip.chip}</>} text="O Breww funciona com ESP32, ESP32-S3, ESP32-C3, ESP32-C6 e ESP8266 (versão Lite). Essa placa não tem o que o firmware precisa." />
                                         <Notice kind="warn">A mais fácil de achar é a <b>ESP32 DevKit (WROOM-32)</b>. Veja as opções no <Link to="/instalar#pecas" className="underline">guia de montagem</Link>.</Notice>
                                         <button type="button" className={btnGhost} onClick={restart}><RefreshCw size={16} /> Conectar outra placa</button>
                                     </>
